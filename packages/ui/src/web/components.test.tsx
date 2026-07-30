@@ -2,13 +2,13 @@
  * Unit tests for shared/components/web — Button, Badge, Card, EmptyState.
  * Runs in jsdom via vitest.
  */
-import { fireEvent,render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import React from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { Badge } from './Badge'
 import { Button } from './Button'
-import { Card, CardContent, CardFooter,CardHeader, CardTitle } from './Card'
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from './Card'
 import { EmptyState } from './EmptyState'
 
 // ── Button ────────────────────────────────────────────────────────────────
@@ -34,7 +34,6 @@ describe('Button (web)', () => {
   it('is disabled and shows spinner when loading=true', () => {
     render(<Button label="Saving" loading />)
     expect(screen.getByRole('button')).toBeDisabled()
-    // spinner has aria-hidden, not role; just confirm button is busy
     expect(screen.getByRole('button')).toHaveAttribute('aria-busy', 'true')
   })
 

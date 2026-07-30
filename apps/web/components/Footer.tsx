@@ -13,7 +13,6 @@ import {
   Sparkles,
 } from "lucide-react"
 import { useTranslations } from "next-intl"
-} from "lucide-react";
 
 const footerSections = [
   {

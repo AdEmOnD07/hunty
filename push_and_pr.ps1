@@ -28,8 +28,8 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "Current branch: $branch"
 
 # Push the branch
-Write-Host "Pushing branch $branch to origin..."
-git push origin $branch
+Write-Host "Pushing branch $branch to fork..."
+git push fork $branch
 if ($LASTEXITCODE -ne 0) {
     Write-Error "Git push failed. Fix any issues and re‑run the script."
     exit 1
@@ -37,7 +37,7 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "Push successful."
 
 # Construct PR URL
-$repoOwner = "DevALVIN-24"
+$repoOwner = "AdEmOnD07"
 $repoName  = "hunty"
 $baseBranch = "main"
 $prUrl = "https://github.com/$repoOwner/$repoName/compare/$baseBranch...$branch"
